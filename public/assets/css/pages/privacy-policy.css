@@ -1,0 +1,112 @@
+/* Privacy Policy page only: colourful policy card */
+
+body {
+  background-color: #FFFBF3;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 3rem 5vw 4rem;
+  box-sizing: border-box;
+}
+
+/* Main card */
+main > article {
+  padding: 2.75rem clamp(1.75rem, 4vw, 3rem);
+  background-color: #FFFFFF;
+  border: 1px solid #E6DDF0;
+  border-radius: 1.75rem;
+  box-shadow: 0 10px 30px rgba(45, 27, 78, 0.06);
+}
+
+/* Heading */
+main > article > h1 {
+  margin: 0 0 0.75rem;
+  color: #2D1B4E;
+  font-size: clamp(2.25rem, 4.5vw, 3.2rem);
+  line-height: 1.08;
+}
+
+/* Last updated: yellow pill */
+main > article > p.policy-date {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: 0.4rem 1rem;
+  background-color: #FFE8A3;
+  color: #2D1B4E;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Introduction */
+main > article > p:not(.policy-date) {
+  margin: 0 0 1.5rem;
+  color: #2B2233;
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+/* Each policy section: coloured left bar */
+main > article > section {
+  margin-bottom: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.25rem;
+  border-left: 6px solid #5B2ED0;
+  background-color: #F8F5FD;
+}
+
+main > article > section:nth-of-type(2) { border-left-color: #FFC93C; background-color: #FFF9E0; }
+main > article > section:nth-of-type(3) { border-left-color: #6B7BFF; background-color: #EEF1FF; }
+main > article > section:nth-of-type(4) { border-left-color: #2EB872; background-color: #E9F9F0; }
+main > article > section:nth-of-type(5) { border-left-color: #FF5C8A; background-color: #FFEEF4; }
+main > article > section:nth-of-type(6) { border-left-color: #FF8A4C; background-color: #FFF1E8; }
+main > article > section:nth-of-type(7) { border-left-color: #5B2ED0; background-color: #F3EEFB; }
+main > article > section:nth-of-type(8) { border-left-color: #2EB872; background-color: #E9F9F0; }
+
+main > article > section h2 {
+  margin: 0 0 0.6rem;
+  color: #2D1B4E;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+main > article > section p {
+  margin: 0;
+  color: #2B2233;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+main > article > section a {
+  color: #5B2ED0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main > article > section a:hover {
+  text-decoration: underline;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  main {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  main > article {
+    padding: 2rem 1.5rem;
+  }
+}
+/* Full-width override: beats the shared width rules in style.css */
+main,
+main:has(> article) {
+  max-width: 1280px !important;
+}
+
+main > article {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}

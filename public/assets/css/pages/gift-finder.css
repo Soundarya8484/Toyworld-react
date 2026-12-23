@@ -1,0 +1,137 @@
+/* Gift finder page: same design as the other form pages */
+
+body {
+  background-color: #FFFBF3;
+}
+
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3.5rem 5vw 4rem;
+  box-sizing: border-box;
+}
+
+/* Eyebrow label */
+main > section > p:first-of-type {
+  margin: 0 0 0.75rem;
+  color: #5B2ED0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Heading */
+main > section > h1 {
+  margin: 0 0 0.75rem;
+  color: #2D1B4E;
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  line-height: 1.1;
+}
+
+/* Intro sentence */
+main > section > p:nth-of-type(2) {
+  margin: 0 0 2rem;
+  color: #3D3553;
+  font-size: 1.1rem;
+}
+
+/* Filter form */
+main > section > form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Each filter group as a white card */
+main > section > form fieldset {
+  margin: 0;
+  padding: 1.5rem 1.75rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E6DDF0;
+  border-radius: 1.25rem;
+  box-shadow: 0 6px 18px rgba(45, 27, 78, 0.06);
+}
+
+main > section > form legend {
+  padding: 0 0.6rem;
+  color: #2D1B4E;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Age and interest options in a row */
+main > section > form fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.4rem 1.25rem 0.4rem 0;
+  color: #2B2233;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+main > section > form input[type="radio"],
+main > section > form input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: #5B2ED0;
+}
+
+/* Budget number box */
+main > section > form fieldset label[for="budget"] {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+  color: #2D1B4E;
+}
+
+main > section > form input[type="number"] {
+  width: 10rem;
+  padding: 0.85em 1.1em;
+  background-color: #FFFFFF;
+  color: #2B2233;
+  border: 1px solid #DCD2EE;
+  border-radius: 0.9rem;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+main > section > form input[type="number"]:focus {
+  outline: 2px solid #5B2ED0;
+  outline-offset: 2px;
+}
+
+/* Find a gift button: violet pill */
+main > section > form > button {
+  align-self: flex-start;
+  margin: 0.5rem 0 0;
+  padding: 1rem 2.5rem;
+  background-color: #5B2ED0;
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+main > section > form > button:hover {
+  background-color: #4A22B8;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  main > section > form fieldset {
+    padding: 1.25rem;
+  }
+
+  main > section > form > button {
+    align-self: stretch;
+    text-align: center;
+  }
+}

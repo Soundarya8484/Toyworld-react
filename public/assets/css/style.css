@@ -1,0 +1,1629 @@
+/* =========================================================
+   ToyWorld stylesheet (matches the ToyWorld design)
+   Linked from every page with:
+   <link rel="stylesheet" href="assets/css/style.css">
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+ :root {
+  /* Design palette, used on every page */
+  --purple-dark: #2D1B4E;     /* top bar and footer */
+  --purple: #5B2ED0;          /* buttons, links, eyebrow labels */
+  --purple-hover: #4A22B8;
+  --yellow: #FFE8A3;          /* hero background */
+  --blue: #4B5FD6;            /* prices */
+  --lavender: #F3EEFB;        /* bestseller band, soft backgrounds */
+  --lavender-soft: #F8F5FD;   /* search box */
+  --cream: #FFFBF3;           /* page background */
+  --white: #FFFFFF;
+  --ink: #1E1433;             /* main text */
+  --muted: #6F6A7D;           /* secondary text */
+  --border: #E6DDF0;
+
+  --font-body: "Outfit", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-heading: "Outfit", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+/* ---------- 2. Base and box model ---------- */
+html {
+  font-size: 100%;                 /* 1rem = 16px */
+  scroll-behavior: smooth;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;               /* viewport height */
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+  word-spacing: 0.03em;
+  color: var(--ink);
+  background-color: var(--cream);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- 3. Typography ---------- */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); }   /* scales with viewport */
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+h3 { font-size: 1.1rem; }
+
+p {
+  margin: 0 0 1em;
+  max-width: 65ch;
+}
+
+a {
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Eyebrow label above section headings, e.g. "THE PLAYTIME EDIT" */
+main section > p:first-child {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 0.9em;
+}
+
+/* ---------- 4. Forms ---------- */
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 1rem;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35em;
+  padding: 0.75em 1em;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 6em;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  display: inline-block;
+  width: auto;
+  margin: 0 0.5em 0 0;
+  padding: 0;
+}
+
+input[type="checkbox"] + label,
+input[type="radio"] + label {
+  display: inline;
+  margin: 0;
+  font-weight: 400;
+}
+
+input[type="number"] {
+  width: 6rem;
+}
+
+fieldset {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--white);
+}
+
+legend {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0 0.5em;
+}
+
+/* ---------- 5. Buttons ---------- */
+button {
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  background-color: var(--purple);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.85em 1.6em;
+  margin-top: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--purple-hover);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* Round icon buttons (search, wishlist, add to cart) */
+button:has(> img) {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  margin: 0;
+  background-color: var(--white);
+  box-shadow: 0 2px 8px rgba(43, 27, 79, 0.12);
+}
+
+button:has(> img):hover {
+  background-color: var(--lavender);
+}
+
+/* Pill buttons: "Shop all toys" and "Find a gift" */
+[aria-labelledby="hero-heading"] > a,
+[aria-labelledby="gift-heading"] > a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.9em 1.7em;
+  border-radius: 999px;
+  background-color: var(--purple);
+  color: var(--white);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+[aria-labelledby="hero-heading"] > a:hover,
+[aria-labelledby="gift-heading"] > a:hover {
+  background-color: var(--purple-hover);
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* ---------- 6. Top bar and header ---------- */
+.top-bar {
+  background-color: var(--purple-dark);
+  color: var(--white);
+  text-align: center;
+  padding: 0.65em 5vw;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+}
+
+.top-bar p {
+  margin: 0;
+  max-width: none;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  padding: 1.1rem 5vw;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+header > a:first-child img {
+  height: 2.25rem;
+  width: auto;
+}
+
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header nav a {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+header form {
+  position: relative;
+  flex: 1 1 14rem;
+  max-width: 26rem;
+  margin: 0 0 0 auto;
+}
+
+/* Search label: hidden visually, still read by screen readers */
+header form > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  margin: 0;
+}
+
+header input[type="search"] {
+  padding: 0.65em 2.75em 0.65em 1.1em;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--lavender-soft);
+}
+
+header form > button {
+  position: absolute;
+  top: 50%;
+  right: 0.3rem;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+header form > button:hover {
+  background: transparent;
+}
+
+header > a[aria-label] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+header > a[aria-label] img {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+/* Account is an icon only, as in the design */
+header > a[aria-label="Account"] > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- 7. Main layout ---------- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 5vw 3.5rem;
+}
+
+main > section {
+  margin-bottom: 4rem;
+}
+
+/* Hero and gift banner: text on the left, photo flush to the right */
+[aria-labelledby="hero-heading"],
+[aria-labelledby="gift-heading"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 26rem;
+  border-radius: 1.75rem;
+  overflow: hidden;
+}
+
+[aria-labelledby="hero-heading"] {
+  background-color: var(--yellow);
+}
+
+[aria-labelledby="gift-heading"] {
+  background-color: var(--lavender);
+}
+
+[aria-labelledby="hero-heading"] > :not(img),
+[aria-labelledby="gift-heading"] > :not(img) {
+  grid-column: 1;
+  margin-left: clamp(2rem, 5vw, 4.5rem);
+  margin-right: 2rem;
+}
+
+[aria-labelledby="hero-heading"] > :first-child,
+[aria-labelledby="gift-heading"] > :first-child {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+[aria-labelledby="hero-heading"] > :last-child,
+[aria-labelledby="gift-heading"] > :last-child {
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+[aria-labelledby="hero-heading"] > img,
+[aria-labelledby="gift-heading"] > img {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 100%;
+  min-height: 26rem;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+[aria-labelledby="hero-heading"] h1 {
+  max-width: 11ch;
+}
+
+[aria-labelledby="hero-heading"] p:not(:first-child),
+[aria-labelledby="gift-heading"] p:not(:first-child) {
+  font-size: 1.1rem;
+  max-width: 34ch;
+}
+
+[aria-labelledby="gift-heading"] h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+/* Category and Bestsellers headers: heading on the left, link on the right */
+[aria-labelledby="category-heading"],
+[aria-labelledby="bestsellers-heading"] {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.5rem;
+  align-items: end;
+}
+
+[aria-labelledby="category-heading"] > p:first-child,
+[aria-labelledby="bestsellers-heading"] > p:first-child {
+  grid-column: 1 / -1;
+}
+
+[aria-labelledby="category-heading"] > h2,
+[aria-labelledby="bestsellers-heading"] > h2 {
+  grid-column: 1;
+}
+
+[aria-labelledby="category-heading"] > p:nth-of-type(2),
+[aria-labelledby="bestsellers-heading"] > p:nth-of-type(2) {
+  grid-column: 1;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+[aria-labelledby="category-heading"] > a,
+[aria-labelledby="bestsellers-heading"] > a {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: end;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: var(--purple);
+}
+
+/* Category cards */
+[aria-labelledby="category-heading"] > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.75rem 0 0;
+  grid-column: 1 / -1;
+}
+
+[aria-labelledby="category-heading"] article {
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+[aria-labelledby="category-heading"] li:nth-child(1) article { background-color: #ffe58a; }
+[aria-labelledby="category-heading"] li:nth-child(2) article { background-color: #ffc6d6; }
+[aria-labelledby="category-heading"] li:nth-child(3) article { background-color: #c7d3ff; }
+[aria-labelledby="category-heading"] li:nth-child(4) article { background-color: #c9efd3; }
+[aria-labelledby="category-heading"] li:nth-child(5) article { background-color: #ffd6bd; }
+
+[aria-labelledby="category-heading"] article > a {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+[aria-labelledby="category-heading"] article > a > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+[aria-labelledby="category-heading"] article > a > h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 0.95rem 1.1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+[aria-labelledby="category-heading"] article > a > h3::after {
+  content: "\2192";             /* right arrow */
+  font-weight: 400;
+}
+
+/* Bestseller product cards */
+[aria-labelledby="bestsellers-heading"] > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.75rem 0 0;
+  grid-column: 1 / -1;
+}
+
+[aria-labelledby="bestsellers-heading"] article {
+  position: relative;
+  background-color: var(--white);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
+
+[aria-labelledby="bestsellers-heading"] article > a > img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+[aria-labelledby="bestsellers-heading"] article > p:nth-of-type(1) {
+  margin: 0.9rem 1rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+[aria-labelledby="bestsellers-heading"] article h3 {
+  margin: 0.2rem 3rem 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+[aria-labelledby="bestsellers-heading"] article h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+[aria-labelledby="bestsellers-heading"] article > p:nth-of-type(2) {
+  margin: 0.2rem 1rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+/* Badges: BESTSELLER and NEW */
+article > span {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+  background-color: var(--white);
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Wishlist, top right */
+[aria-labelledby="bestsellers-heading"] article > button:nth-of-type(1) {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  margin: 0;
+}
+
+/* Add to cart, bottom right */
+[aria-labelledby="bestsellers-heading"] article > button:nth-of-type(2) {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin: 0;
+  background-color: var(--lavender);
+  box-shadow: none;
+}
+
+/* Features row */
+[aria-labelledby="features-heading"] {
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+}
+
+[aria-labelledby="features-heading"] ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem 2rem;
+  list-style: none;
+  padding: 0;
+}
+
+[aria-labelledby="features-heading"] li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-items: start;
+}
+
+[aria-labelledby="features-heading"] li > img {
+  grid-row: 1 / span 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--lavender);
+}
+
+[aria-labelledby="features-heading"] li h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+[aria-labelledby="features-heading"] li p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Breadcrumb (product page) */
+main > nav[aria-label="Breadcrumb"] ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+main > nav[aria-label="Breadcrumb"] li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: var(--muted);
+}
+
+/* ---------- 8. Product page ---------- */
+article[aria-labelledby="product-heading"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 1.25rem;
+}
+
+article[aria-labelledby="product-heading"] > img {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+  width: 100%;
+  border-radius: 1rem;
+}
+
+article[aria-labelledby="product-heading"] > *:not(img) {
+  grid-column: 2;
+}
+
+article[aria-labelledby="product-heading"] h1 + p {
+  color: var(--muted);
+}
+
+article[aria-labelledby="product-heading"] h1 + p + p {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+/* ---------- 9. Cart and checkout ---------- */
+[aria-labelledby="cart-heading"] ul {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+[aria-labelledby="cart-heading"] article {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+[aria-labelledby="cart-heading"] article > img {
+  width: 6rem;
+  height: 6rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+[aria-labelledby="cart-heading"] article > h2 {
+  flex: 1 1 10rem;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+[aria-labelledby="cart-heading"] article > p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+[aria-labelledby="cart-heading"] article > label {
+  display: inline;
+  margin: 0;
+}
+
+[aria-labelledby="cart-heading"] article > input {
+  display: inline-block;
+  width: 5rem;
+  margin: 0;
+}
+
+[aria-labelledby="cart-heading"] article > button {
+  margin: 0;
+}
+
+[aria-labelledby="summary-heading"],
+[aria-labelledby="checkout-summary-heading"] {
+  padding: 1.5rem;
+  background-color: var(--white);
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+}
+
+/* ---------- 10. About, Contact, and Terms ---------- */
+[aria-labelledby="values-heading"] ul,
+[aria-labelledby="details-heading"] ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+[aria-labelledby="values-heading"] li,
+[aria-labelledby="details-heading"] li {
+  padding: 1.25rem;
+  background-color: var(--white);
+  border-radius: 1rem;
+}
+
+article[aria-labelledby="terms-heading"],
+article[aria-labelledby="privacy-heading"] {
+  max-width: 48rem;
+  line-height: 1.75;
+}
+
+article[aria-labelledby="terms-heading"] h1,
+article[aria-labelledby="privacy-heading"] h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+article[aria-labelledby="terms-heading"] h2,
+article[aria-labelledby="privacy-heading"] h2 {
+  font-size: 1.3rem;
+}
+
+article section {
+  margin-bottom: 2rem;
+}
+
+/* ---------- 11. Auth pages (login, signup, forgot password) ---------- */
+[aria-labelledby="login-heading"],
+[aria-labelledby="signup-heading"],
+[aria-labelledby="forgot-heading"] {
+  max-width: 28rem;
+  margin: 2rem auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background-color: var(--white);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 30px rgba(43, 27, 79, 0.08);
+}
+
+/* ---------- 12. Quick enquiry block (all pages) ---------- */
+section[aria-labelledby*="enquiry"] {
+  padding: 2rem;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+/* ---------- 13. FAQ accordion ---------- */
+details {
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+details p {
+  margin: 0.75em 0 0;
+}
+
+/* ---------- 14. Footer (four columns, as in the design) ---------- */
+footer {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1.6fr;
+  gap: 2.5rem;
+  padding: 3.5rem 5vw 2rem;
+  background-color: var(--purple-dark);
+  color: #d8cff0;
+  font-size: 0.95rem;
+}
+
+/* Placement of each footer block */
+footer > a               { grid-column: 1; grid-row: 1; justify-self: start; }
+footer > p:nth-of-type(1) { grid-column: 1; grid-row: 2; color: #d8cff0; max-width: 24ch; }
+footer > nav:nth-of-type(1) { grid-column: 2; grid-row: 1; }
+footer > nav:nth-of-type(2) { grid-column: 3; grid-row: 1; }
+footer > section         { grid-column: 4; grid-row: 1; }
+footer > ul              { grid-column: 1; grid-row: 3; }
+footer > p:nth-of-type(2) {
+  grid-column: 1 / 4;
+  grid-row: 4;
+  margin: 1rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.85rem;
+  max-width: none;
+}
+footer > nav:nth-of-type(3) {
+  grid-column: 4;
+  grid-row: 4;
+  justify-self: end;
+  align-self: start;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+footer > a img {
+  height: 2.25rem;
+  width: auto;
+}
+
+footer a {
+  color: var(--white);
+  font-weight: 400;
+}
+
+footer h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--white);
+  margin: 0 0 0.9rem;
+}
+
+footer nav ul,
+footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer nav li {
+  margin-bottom: 0.5em;
+}
+
+footer nav[aria-labelledby] a {
+  color: #d8cff0;
+}
+
+footer nav[aria-labelledby] a:hover {
+  color: var(--white);
+}
+
+footer nav[aria-label="Legal"] ul {
+  display: flex;
+  gap: 1.25rem;
+}
+
+footer nav[aria-label="Legal"] a {
+  color: #d8cff0;
+}
+
+/* Newsletter: input and button in one pill */
+footer section h2 {
+  font-size: 1rem;
+}
+
+footer section p {
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+  color: #d8cff0;
+}
+
+footer form {
+  display: flex;
+  align-items: center;
+  background-color: var(--white);
+  border-radius: 999px;
+  padding: 0.3rem 0.3rem 0.3rem 1rem;
+}
+
+/* Label is visually hidden in the footer, as in the design */
+footer form > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  margin: 0;
+}
+
+footer input {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.6em 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+footer form > button {
+  margin: 0;
+  padding: 0.6em 1.2em;
+}
+
+/* Social icons, shown white on the dark footer */
+footer ul[aria-label="Social media"] {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+footer ul[aria-label="Social media"] img {
+  width: 1.4rem;
+  height: 1.4rem;
+  filter: brightness(0) invert(1);
+}
+
+/* ---------- 15. Responsive ---------- */
+@media (max-width: 960px) {
+  footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  footer > * {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  footer > section,
+  footer > p:nth-of-type(2) {
+    grid-column: 1 / -1;
+  }
+
+  footer > nav:nth-of-type(3) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  header form {
+    max-width: none;
+    margin: 0;
+  }
+
+  [aria-labelledby="hero-heading"],
+  [aria-labelledby="gift-heading"] {
+    grid-template-columns: 1fr;
+  }
+
+  [aria-labelledby="hero-heading"] > img,
+  [aria-labelledby="gift-heading"] > img {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    margin-top: 1.5rem;
+  }
+
+  [aria-labelledby="hero-heading"] > :not(img),
+  [aria-labelledby="gift-heading"] > :not(img) {
+    margin-right: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  [aria-labelledby="hero-heading"] > :last-child,
+  [aria-labelledby="gift-heading"] > :last-child {
+    margin-bottom: 0;
+  }
+
+  article[aria-labelledby="product-heading"] {
+    grid-template-columns: 1fr;
+  }
+
+  article[aria-labelledby="product-heading"] > img,
+  article[aria-labelledby="product-heading"] > *:not(img) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  footer {
+    grid-template-columns: 1fr;
+  }
+
+  [aria-labelledby="category-heading"],
+  [aria-labelledby="bestsellers-heading"] {
+    grid-template-columns: 1fr;
+  }
+
+  [aria-labelledby="category-heading"] > a,
+  [aria-labelledby="bestsellers-heading"] > a {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 93.75%;
+  }
+}
+/* ===== Final brand palette overrides ===== */
+
+[aria-labelledby="hero-heading"] {
+  background-color: var(--lavender);
+}
+
+[aria-labelledby="category-heading"] li:nth-child(n) article {
+  background-color: var(--lavender);
+}
+
+article > span {
+  background-color: var(--purple);
+  color: var(--white);
+  box-shadow: none;
+}
+
+footer,
+footer p,
+footer nav[aria-labelledby] a,
+footer nav[aria-label="Legal"] a,
+footer > p:nth-of-type(1) {
+  color: #EDE7F6;
+}
+
+/* =========================================================
+   ToyWorld animations
+   Subtle fade-ins, hover lifts, and button feedback.
+   Uses only opacity and transform, so the layout never shifts.
+   ========================================================= */
+
+/* ---------- Keyframes ---------- */
+@keyframes tw-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tw-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Page load: header and main content ---------- */
+header {
+  animation: tw-fade-down 0.5s ease both;
+}
+
+main > section,
+main > article {
+  animation: tw-fade-up 0.6s ease both;
+}
+
+/* Sections appear one after another */
+main > section:nth-of-type(2),
+main > article > section:nth-of-type(1) {
+  animation-delay: 0.08s;
+}
+
+main > section:nth-of-type(3),
+main > article > section:nth-of-type(2) {
+  animation-delay: 0.16s;
+}
+
+main > section:nth-of-type(4),
+main > article > section:nth-of-type(3) {
+  animation-delay: 0.24s;
+}
+
+main > section:nth-of-type(5),
+main > article > section:nth-of-type(4) {
+  animation-delay: 0.32s;
+}
+
+/* ---------- List items: cards appear one by one ---------- */
+main ul > li {
+  animation: tw-fade-up 0.5s ease both;
+}
+
+main ul > li:nth-child(1) { animation-delay: 0.05s; }
+main ul > li:nth-child(2) { animation-delay: 0.12s; }
+main ul > li:nth-child(3) { animation-delay: 0.19s; }
+main ul > li:nth-child(4) { animation-delay: 0.26s; }
+main ul > li:nth-child(5) { animation-delay: 0.33s; }
+
+/* Navigation and footer lists stay still, so only content lists animate */
+header ul > li,
+footer ul > li,
+footer nav li {
+  animation: none;
+}
+
+/* ---------- Card hover lift ---------- */
+[aria-labelledby="category-heading"] article,
+[aria-labelledby="bestsellers-heading"] article,
+[aria-labelledby="values-heading"] li,
+[aria-labelledby="details-heading"] li,
+main details,
+main article > section,
+main > form fieldset,
+main form .payment-option {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+[aria-labelledby="category-heading"] article:hover,
+[aria-labelledby="bestsellers-heading"] article:hover,
+[aria-labelledby="values-heading"] li:hover,
+[aria-labelledby="details-heading"] li:hover,
+main details:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(45, 27, 78, 0.12);
+}
+
+/* ---------- Buttons: small press feedback ---------- */
+button,
+main a[href$=".html"]:not(header a):not(footer a) {
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Links: underline slides in ---------- */
+header nav a,
+.page-links a,
+footer a {
+  position: relative;
+}
+
+header nav a::after,
+.page-links a::after,
+footer a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background-color: currentColor;
+  transition: width 0.25s ease;
+}
+
+header nav a:hover::after,
+.page-links a:hover::after,
+footer a:hover::after {
+  width: 100%;
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================================================
+   Floating and logo animations
+   Gentle motion only. Uses transform and opacity, so the
+   layout never shifts. Disabled for reduced-motion users
+   by the rule at the end of the animation block above.
+   ========================================================= */
+
+/* ---------- Keyframes ---------- */
+@keyframes tw-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+@keyframes tw-float-small {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes tw-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%      { transform: translate(12px, -16px) rotate(6deg); }
+}
+
+@keyframes tw-logo-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-6px) rotate(1deg); }
+}
+
+@keyframes tw-shine {
+  0%   { left: -75%; }
+  60%  { left: 125%; }
+  100% { left: 125%; }
+}
+
+/* ---------- Logo: bobs gently, with a light sweep ---------- */
+header > a:first-of-type {
+  position: relative;
+  display: inline-block;
+  padding: 0.4rem 0.25rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+header > a:first-of-type img {
+  animation: tw-logo-bob 4s ease-in-out infinite;
+}
+
+header > a:first-of-type:hover img {
+  animation-duration: 1.4s;
+}
+
+header > a:first-of-type::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
+  pointer-events: none;
+  animation: tw-shine 4s ease-in-out infinite;
+}
+
+/* ---------- Hero and gift photos: float ---------- */
+[aria-labelledby="hero-heading"] > img {
+  animation: tw-float 6s ease-in-out infinite;
+}
+
+[aria-labelledby="gift-heading"] > img {
+  animation: tw-float 7s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* ---------- Hero background: two soft floating shapes ---------- */
+[aria-labelledby="hero-heading"] {
+  isolation: isolate;
+}
+
+[aria-labelledby="hero-heading"]::before,
+[aria-labelledby="hero-heading"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+[aria-labelledby="hero-heading"]::before {
+  width: 14rem;
+  height: 14rem;
+  left: 42%;
+  bottom: -4rem;
+  background: rgba(255, 255, 255, 0.55);
+  animation: tw-drift 9s ease-in-out infinite;
+}
+
+[aria-labelledby="hero-heading"]::after {
+  width: 8rem;
+  height: 8rem;
+  top: 2rem;
+  left: 36%;
+  background: rgba(91, 46, 208, 0.12);
+  animation: tw-drift 11s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+/* ---------- Category photos: small float, staggered ---------- */
+[aria-labelledby="category-heading"] article img {
+  animation: tw-float-small 5s ease-in-out infinite;
+}
+
+[aria-labelledby="category-heading"] li:nth-child(2) article img { animation-delay: 0.6s; }
+[aria-labelledby="category-heading"] li:nth-child(3) article img { animation-delay: 1.2s; }
+[aria-labelledby="category-heading"] li:nth-child(4) article img { animation-delay: 1.8s; }
+[aria-labelledby="category-heading"] li:nth-child(5) article img { animation-delay: 2.4s; }
+
+/* ---------- Bestseller photos: small float, staggered ---------- */
+[aria-labelledby="bestsellers-heading"] article img {
+  animation: tw-float-small 5s ease-in-out infinite;
+}
+
+[aria-labelledby="bestsellers-heading"] li:nth-child(2) article img { animation-delay: 0.7s; }
+[aria-labelledby="bestsellers-heading"] li:nth-child(3) article img { animation-delay: 1.4s; }
+[aria-labelledby="bestsellers-heading"] li:nth-child(4) article img { animation-delay: 2.1s; }
+
+/* ---------- Feature icons: float, staggered ---------- */
+[aria-labelledby="features-heading"] li > img {
+  animation: tw-float-small 3.5s ease-in-out infinite;
+}
+
+[aria-labelledby="features-heading"] li:nth-child(2) > img { animation-delay: 0.5s; }
+[aria-labelledby="features-heading"] li:nth-child(3) > img { animation-delay: 1s; }
+
+/* =========================================================
+   Shared consistency: fonts, icons, photos, and page widths
+   ========================================================= */
+
+/* One font stack for every page */
+:root {
+  --font-body: "Outfit", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-heading: "Outfit", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Header icons: Login, Sign up, Cart ---------- */
+.header-actions a::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.45em;
+  vertical-align: -0.2em;
+  background-color: currentColor;
+  -webkit-mask: var(--tw-icon) no-repeat center / contain;
+  mask: var(--tw-icon) no-repeat center / contain;
+}
+
+.header-actions a[href="login.html"] {
+  --tw-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E");
+}
+
+.header-actions a[href="signup.html"] {
+  --tw-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='8' r='4'/%3E%3Cpath d='M2 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3Cpath d='M19 8v6M16 11h6'/%3E%3C/svg%3E");
+}
+
+.header-actions a[href="cart.html"] {
+  --tw-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h2.2l2.4 11h10.6L21 7H6.2'/%3E%3Ccircle cx='9' cy='19' r='1.5'/%3E%3Ccircle cx='17' cy='19' r='1.5'/%3E%3C/svg%3E");
+}
+
+/* ---------- Photos on inner pages ---------- */
+.page-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-top: 1.75rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px rgba(45, 27, 78, 0.1);
+}
+
+/* ---------- Wider content on Forgot Password, Privacy, and Terms ---------- */
+main:has(> article[aria-labelledby="privacy-heading"]),
+main:has(> article[aria-labelledby="terms-heading"]) {
+  max-width: 72rem;
+}
+
+main:has(> section[aria-labelledby="forgot-heading"]) {
+  max-width: 44rem;
+}
+
+/* =========================================================
+   Wider content on every inner page (homepage unchanged)
+   ========================================================= */
+
+/* Main content area: 1280px on inner pages */
+main:not(:has(> section[aria-labelledby="hero-heading"])):not(:has(> form)) {
+  max-width: 1280px;
+}
+
+/* Product page: details card and breadcrumb */
+main:not(:has(> section[aria-labelledby="hero-heading"])) article[aria-labelledby="product-heading"],
+main:not(:has(> section[aria-labelledby="hero-heading"])) > nav[aria-label="Breadcrumb"] {
+  max-width: 1280px;
+}
+
+/* Login, Sign up, and Forgot Password: comfortable form width, centred */
+main > section[aria-labelledby="login-heading"],
+main > section[aria-labelledby="signup-heading"],
+main > section[aria-labelledby="forgot-heading"] {
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Checkout form: stays at a readable width, centred */
+main > form {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================================================
+   Header: icon-only Account and Cart (Sign up hidden)
+   ========================================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Sign up is hidden from the header; it is still on the Login page */
+.header-actions a[href="signup.html"] {
+  display: none;
+}
+
+/* Text is hidden, the icon remains */
+.header-actions a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 0;
+  color: #5B2ED0;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.header-actions a:hover {
+  background-color: #F3EEFB;
+  text-decoration: none;
+}
+
+.header-actions a::before {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  vertical-align: middle;
+}
+
+/* Cart count badge */
+.header-actions a[href="cart.html"]::after {
+  content: "0";
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background-color: #F0605A;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.15rem;
+  text-align: center;
+}
+
+/* =========================================================
+   Page links row: spread across the full width
+   ========================================================= */
+
+.page-links {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.page-links ul {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.page-links li {
+  white-space: nowrap;
+}
+
+/* Page links row: bold text, like the main navigation */
+.page-links a {
+  font-weight: 700;
+}
+
+/* =========================================================
+   Header search bar: wide on every page, with the search icon
+   ========================================================= */
+
+header {
+  padding-left: 3vw;
+  padding-right: 3vw;
+}
+
+header form {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  position: relative;
+}
+
+header form > input[type="search"] {
+  width: 100%;
+  padding: 1rem 3.5rem 1rem 1.5rem;
+  font-size: 1.05rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: #F8F5FD;
+  color: #2B2233;
+  box-sizing: border-box;
+}
+
+header form > button {
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  transform: translateY(-50%);
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 50%;
+}
+
+header form > button img {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+header form > button:hover {
+  background: #F3EEFB;
+} 
+
+/* =========================================================
+   Unified palette: one set of accent colours on every page
+   Plum, violet, lavender, white, and cream only.
+   The homepage hero keeps its yellow from the design.
+   ========================================================= */
+
+/* Category cards: one lavender instead of five colours */
+[aria-labelledby="category-heading"] article,
+main > section > ul > li > article:has(> a > h2) {
+  background-color: #F3EEFB !important;
+}
+
+/* FAQ: one violet accent for every topic */
+main > section:not(.faq-intro) h2 {
+  background-color: #F3EEFB !important;
+  color: #5B2ED0 !important;
+}
+
+main > section:not(.faq-intro) details {
+  border-left: 6px solid #5B2ED0 !important;
+}
+
+main > section.faq-intro {
+  background: #F3EEFB !important;
+}
+
+/* Checkout: white sections, lavender summary, one violet accent */
+main > form fieldset {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E6DDF0 !important;
+}
+
+main > form .payment-block {
+  background-color: #F8F5FD !important;
+  border: 1px solid #DCD2EE !important;
+}
+
+main > form > section {
+  background-color: #F3EEFB !important;
+  border: 1px solid #DCD2EE !important;
+}
+
+main > form .payment-option:has(input:checked) {
+  background-color: #F8F5FD !important;
+  border-color: #5B2ED0 !important;
+  box-shadow: 0 0 0 3px rgba(91, 46, 208, 0.12) !important;
+}
+
+main > form .payment-option input[type="radio"] {
+  accent-color: #5B2ED0 !important;
+}
+
+main > form .payment-badges span {
+  color: #5B2ED0 !important;
+  border-color: #DCD2EE !important;
+}
+
+/* Privacy Policy and Terms: one violet bar and one tint for every clause */
+main > article > section {
+  border-left: 6px solid #5B2ED0 !important;
+  background-color: #F8F5FD !important;
+}
+
+
+

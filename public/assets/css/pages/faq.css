@@ -1,0 +1,173 @@
+/* FAQ page only: colourful topic cards */
+
+body {
+  background-color: #FFFBF3;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 3rem 5vw 4rem;
+  box-sizing: border-box;
+}
+
+/* Intro panel */
+main > section.faq-intro {
+  margin-bottom: 2.5rem;
+  padding: 2.75rem clamp(1.75rem, 4vw, 3rem);
+  background: linear-gradient(135deg, #F3EEFB 0%, #FFE8A3 100%);
+  border-radius: 1.75rem;
+}
+
+main > section.faq-intro h1 {
+  color: #2D1B4E;
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  line-height: 1.08;
+  margin-bottom: 0.9rem;
+}
+
+main > section.faq-intro p {
+  margin: 0;
+  color: #2B2233;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+main > section.faq-intro a {
+  color: #5B2ED0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main > section.faq-intro a:hover {
+  text-decoration: underline;
+}
+
+/* Topic sections */
+main > section:not(.faq-intro) {
+  margin-bottom: 2.5rem;
+}
+
+/* Topic heading as a coloured pill */
+main > section:not(.faq-intro) h2 {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  color: #2D1B4E;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Colour for each topic: Orders, Shipping, Returns, Gifts, Account */
+main > section:nth-of-type(2) h2 { background-color: #FFE38A; }
+main > section:nth-of-type(3) h2 { background-color: #C7D2FF; }
+main > section:nth-of-type(4) h2 { background-color: #C8EFD0; }
+main > section:nth-of-type(5) h2 { background-color: #FFC7D9; }
+main > section:nth-of-type(6) h2 { background-color: #FFD3B8; }
+
+main > section:nth-of-type(2) details { border-left: 6px solid #FFC93C; }
+main > section:nth-of-type(3) details { border-left: 6px solid #6B7BFF; }
+main > section:nth-of-type(4) details { border-left: 6px solid #2EB872; }
+main > section:nth-of-type(5) details { border-left: 6px solid #FF5C8A; }
+main > section:nth-of-type(6) details { border-left: 6px solid #FF8A4C; }
+
+/* Each question is a card */
+main > section:not(.faq-intro) details {
+  position: relative;
+  margin-bottom: 0.85rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E6DDF0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(45, 27, 78, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+main > section:not(.faq-intro) details[open] {
+  box-shadow: 0 10px 28px rgba(45, 27, 78, 0.1);
+}
+
+/* Question line */
+main > section:not(.faq-intro) summary {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  padding: 1.2rem 3.75rem 1.2rem 1.5rem;
+  color: #2D1B4E;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+main > section:not(.faq-intro) summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Round plus, turns into a minus when open */
+main > section:not(.faq-intro) summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: #F3EEFB;
+  color: #5B2ED0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+main > section:not(.faq-intro) details[open] summary::after {
+  content: "\2212";
+  background-color: #5B2ED0;
+  color: #FFFFFF;
+}
+
+main > section:not(.faq-intro) details[open] summary {
+  color: #5B2ED0;
+}
+
+/* Answer: every element after the summary gets the same left and right padding */
+main > section:not(.faq-intro) details > :not(summary) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0 1.5rem 1.4rem 1.5rem;
+  color: #2B2233;
+  font-size: 1rem;
+  line-height: 1.7;
+  text-indent: 0;
+  overflow-wrap: anywhere;
+  max-width: none;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  main {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  main > section.faq-intro {
+    padding: 2rem 1.5rem;
+  }
+
+  main > section:not(.faq-intro) summary {
+    padding-right: 3.25rem;
+  }
+
+  main > section:not(.faq-intro) details > :not(summary) {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}

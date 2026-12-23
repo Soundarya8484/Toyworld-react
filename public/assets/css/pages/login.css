@@ -1,0 +1,106 @@
+/* Log In page only: purple palette, neat layout */
+
+body {
+  background-color: #FFFBF3;
+}
+
+/* Centred card */
+[aria-labelledby="login-heading"] {
+  max-width: 26rem;
+  margin: 3rem auto;
+  padding: 2.5rem 2.25rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E6DDF0;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(45, 27, 78, 0.06);
+}
+
+/* Heading */
+[aria-labelledby="login-heading"] h1 {
+  color: #2D1B4E;
+  font-size: clamp(2rem, 4vw, 2.4rem);
+  margin-bottom: 0.5rem;
+}
+
+/* Intro sentence */
+[aria-labelledby="login-heading"] > p:first-of-type {
+  color: #6F6A7D;
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Form layout */
+[aria-labelledby="login-heading"] form {
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* Labels */
+[aria-labelledby="login-heading"] label {
+  color: #2D1B4E;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 1rem;
+}
+
+/* Input boxes */
+[aria-labelledby="login-heading"] input {
+  background-color: #F8F5FD;
+  color: #2B2233;
+  border: 1px solid #E6DDF0;
+  border-radius: 0.9rem;
+  padding: 0.85em 1.1em;
+}
+
+[aria-labelledby="login-heading"] input:focus {
+  outline: 2px solid #5B2ED0;
+  background-color: #FFFFFF;
+}
+
+/* Remember me row: checkbox and label on one line */
+[aria-labelledby="login-heading"] input[type="checkbox"] {
+  display: inline-block;
+  width: auto;
+  margin: 1.25rem 0.5rem 0 0;
+  padding: 0;
+  accent-color: #5B2ED0;
+}
+
+[aria-labelledby="login-heading"] input[type="checkbox"] + label {
+  display: inline;
+  margin: 1.25rem 0 0;
+  font-weight: 400;
+  color: #2B2233;
+}
+
+/* Log in button */
+[aria-labelledby="login-heading"] button {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #5B2ED0;
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+[aria-labelledby="login-heading"] button:hover {
+  background-color: #4A22B8;
+}
+
+/* Links below the form */
+[aria-labelledby="login-heading"] a {
+  color: #5B2ED0;
+  font-weight: 700;
+}
+
+[aria-labelledby="login-heading"] > p:last-of-type {
+  margin-top: 1rem;
+  color: #2B2233;
+  text-align: center;
+}
+
+[aria-labelledby="login-heading"] > p:nth-of-type(2) {
+  text-align: center;
+  margin-top: 0.75rem;
+}

@@ -1,0 +1,141 @@
+/* Shop all toys page: five cards in one row */
+
+body {
+  background-color: #FFFBF3;
+}
+
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3.5rem 5vw 4rem;
+  box-sizing: border-box;
+}
+
+/* Eyebrow label */
+main > section > p:first-of-type {
+  margin: 0 0 0.75rem;
+  color: #5B2ED0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Page heading */
+main > section > h1 {
+  margin: 0 0 0.75rem;
+  color: #2D1B4E;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* Intro sentence */
+main > section > p:nth-of-type(2) {
+  margin: 0 0 2.5rem;
+  max-width: 60ch;
+  color: #6F6A7D;
+  font-size: 1.1rem;
+}
+
+/* The category list: five columns, no bullets */
+main > section > ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main > section > ul > li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each card */
+main > section > ul article {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  box-shadow: 0 6px 18px rgba(45, 27, 78, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+main > section > ul article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(45, 27, 78, 0.12);
+}
+
+/* Card colours */
+main > section > ul li:nth-child(1) article { background-color: #FFE38A; }
+main > section > ul li:nth-child(2) article { background-color: #FFC7D9; }
+main > section > ul li:nth-child(3) article { background-color: #C7D2FF; }
+main > section > ul li:nth-child(4) article { background-color: #C8EFD0; }
+main > section > ul li:nth-child(5) article { background-color: #FFD3B8; }
+
+/* Link around the photo: no underline */
+main > section > ul article > a {
+  display: block;
+  color: #1E1433;
+  text-decoration: none;
+}
+
+main > section > ul article > a:hover {
+  text-decoration: none;
+}
+
+/* Photo fills the top of the card */
+main > section > ul article img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* The photo already shows the name, so the text copy is hidden.
+   It stays in the HTML for screen readers. */
+main > section > ul article h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Tablets: three per row */
+@media (max-width: 1100px) {
+  main > section > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phones: two per row */
+@media (max-width: 700px) {
+  main {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  main > section > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Small phones: one per row */
+@media (max-width: 420px) {
+  main > section > ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Full width, matching the other inner pages */
+main {
+  max-width: 1280px !important;
+  width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 5vw !important;
+  padding-right: 5vw !important;
+}

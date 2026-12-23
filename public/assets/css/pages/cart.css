@@ -1,0 +1,94 @@
+/* Cart page only: purple palette, two-column layout */
+
+body {
+  background-color: #FFFBF3;
+}
+
+/* Page layout: items on the left, summary on the right */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 2rem 2.5rem;
+  align-items: start;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3rem 5vw 4rem;
+}
+
+/* Heading and intro span the full width */
+main > section:first-of-type {
+  grid-column: 1;
+  padding: 2.25rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E6DDF0;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(45, 27, 78, 0.06);
+}
+
+main > section:first-of-type h1 {
+  color: #2D1B4E;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  margin-bottom: 0.5rem;
+}
+
+main > section:first-of-type > p:first-of-type {
+  color: #6F6A7D;
+  margin-bottom: 1.5rem;
+}
+
+/* Cart item list */
+main > section:first-of-type > ul {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Item card */
+main > section:first-of-type article {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "img name price"
+    "img qty  remove";
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 1.25rem;
+  background-color: #F3EEFB;
+  border-radius: 1.25rem;
+}
+
+main > section:first-of-type article > img {
+  grid-area: img;
+  width: 7rem;
+  height: 7rem;
+  object-fit: cover;
+  border-radius: 1rem;
+  background-color: #FFFFFF;
+}
+
+main > section:first-of-type article > h2 {
+  grid-area: name;
+  margin: 0;
+  color: #2D1B4E;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+main > section:first-of-type article > p {
+  grid-area: price;
+  margin: 0;
+  color: #4B5FD6;
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+main > section:first-of-type article > label {
+  grid-area: qty;
+  margin: 0;
+  color: #2D1B4E;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+

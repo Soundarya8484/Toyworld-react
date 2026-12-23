@@ -1,0 +1,335 @@
+/* Checkout page only: single column, full width, same design */
+
+body {
+  background-color: #FFFBF3;
+}
+
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3.5rem 5vw 4rem;
+  box-sizing: border-box;
+}
+
+main > h1 {
+  margin: 0 0 2rem;
+  color: #2D1B4E;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+/* Form: one column, every card full width */
+main > form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: none;
+  margin: 0;
+}
+
+/* Shared card look for every section */
+main > form fieldset,
+main > form > section,
+main > form .payment-block {
+  width: 100%;
+  margin: 0;
+  padding: 1.75rem 2rem 2rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 6px 18px rgba(45, 27, 78, 0.06);
+  box-sizing: border-box;
+}
+
+/* Section colours: contact yellow, shipping lavender, gift wrap pink */
+main > form fieldset:nth-of-type(1) { background-color: #FFF4CC; border: 1px solid #FFE08A; }
+main > form fieldset:nth-of-type(2) { background-color: #E9E3FF; border: 1px solid #C9BBFF; }
+main > form fieldset:nth-of-type(3) { background-color: #FFE1EC; border: 1px solid #FFB8D0; }
+
+/* Legends as white pills */
+main > form legend {
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  color: #2D1B4E;
+  font-size: 1rem;
+  font-weight: 700;
+  background-color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(45, 27, 78, 0.08);
+}
+
+/* Labels and text inputs */
+main > form fieldset > label {
+  display: block;
+  margin-top: 1rem;
+  color: #2D1B4E;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+main > form fieldset > label:first-of-type {
+  margin-top: 0.5rem;
+}
+
+main > form fieldset input[type="text"],
+main > form fieldset input[type="email"],
+main > form fieldset input[type="tel"] {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.85em 1.1em;
+  background-color: #FFFFFF;
+  color: #2B2233;
+  border: 1px solid #E6DDF0;
+  border-radius: 0.9rem;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+main > form fieldset input:focus {
+  outline: 2px solid #5B2ED0;
+  outline-offset: 2px;
+}
+
+/* Gift wrap checkbox with its label on one line */
+main > form fieldset input[type="checkbox"] {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.6rem 0.6rem 0 0;
+  padding: 0;
+  accent-color: #5B2ED0;
+}
+
+main > form fieldset input[type="checkbox"] + label {
+  display: inline;
+  margin: 0.6rem 0 0;
+  font-weight: 500;
+}
+
+/* Payment block: light blue */
+main > form .payment-block {
+  background-color: #E3F4FF;
+  border: 1px solid #A9DBFF;
+}
+
+main > form .payment-block h2 {
+  margin: 0 0 0.25rem;
+  color: #2D1B4E;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+main > form .payment-note {
+  margin: 0 0 1.25rem;
+  color: #3D5A80;
+  font-size: 0.95rem;
+}
+
+main > form .payment-options {
+  display: grid;
+  gap: 0.75rem;
+}
+
+main > form .payment-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background-color: #FFFFFF;
+  border: 1.5px solid #CFE7FA;
+  border-radius: 1rem;
+  color: #2B2233;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+main > form .payment-option:hover {
+  border-color: #7DBBEF;
+}
+
+main > form .payment-option:has(input:checked) {
+  background-color: #F4FAFF;
+  border-color: #2B7BD6;
+  box-shadow: 0 0 0 3px rgba(43, 123, 214, 0.15);
+}
+
+main > form .payment-option input[type="radio"] {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  padding: 0;
+  accent-color: #2B7BD6;
+}
+
+main > form .payment-title {
+  flex: 1 1 12rem;
+}
+
+/* Badges: small chips with space between them */
+main > form .payment-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+main > form .payment-badges span {
+  padding: 0.25rem 0.6rem;
+  background-color: #FFFFFF;
+  border: 1px solid #CFE7FA;
+  border-radius: 0.5rem;
+  color: #2B7BD6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+main > form .payment-info {
+  margin: 1rem 0 0;
+  padding: 1rem 1.25rem;
+  background-color: #FFFFFF;
+  border-radius: 1rem;
+  color: #2D1B4E;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Order summary: mint card */
+main > form > section {
+  background-color: #D9F5E6;
+  border: 1px solid #A6E3C4;
+}
+
+main > form > section h2 {
+  margin: 0 0 0.75rem;
+  color: #2D1B4E;
+  font-size: 1.3rem;
+}
+
+main > form > section ul {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+main > form > section li {
+  color: #2B2233;
+}
+
+main > form > section p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.5rem;
+  color: #2B2233;
+}
+
+main > form > section p:last-of-type {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #A6E3C4;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2D1B4E;
+}
+
+/* Place order: normal full-width violet pill, same as other pages */
+main > form > button {
+  width: 100%;
+  margin: 0;
+  padding: 1rem;
+  background-color: #5B2ED0;
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+main > form > button:hover {
+  background-color: #4A22B8;
+}
+
+/* Back to cart link */
+main > p:last-of-type {
+  margin-top: 1.5rem;
+}
+
+main > p:last-of-type a {
+  color: #5B2ED0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main > p:last-of-type a:hover {
+  text-decoration: underline;
+}
+
+/* Quick enquiry: lavender card, full width */
+main > section[aria-labelledby="checkout-enquiry-heading"] {
+  margin: 2.5rem 0 0;
+  padding: 2rem;
+  background-color: #F3EEFB;
+  border: 1px solid #DCD2EE;
+  border-radius: 1.25rem;
+  box-sizing: border-box;
+}
+
+main > section[aria-labelledby="checkout-enquiry-heading"] h2 {
+  color: #2D1B4E;
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+main > section[aria-labelledby="checkout-enquiry-heading"] > p {
+  color: #6F6A7D;
+}
+
+main > section[aria-labelledby="checkout-enquiry-heading"] form {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 40rem;
+}
+
+main > section[aria-labelledby="checkout-enquiry-heading"] label {
+  margin-top: 1rem;
+  color: #2D1B4E;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+main > section[aria-labelledby="checkout-enquiry-heading"] input,
+main > section[aria-labelledby="checkout-enquiry-heading"] textarea {
+  background-color: #FFFFFF;
+  color: #2B2233;
+  border: 1px solid #DCD2EE;
+  border-radius: 0.9rem;
+  padding: 0.85em 1.1em;
+  font: inherit;
+}
+
+main > section[aria-labelledby="checkout-enquiry-heading"] button {
+  justify-self: start;
+  margin-top: 1.25rem;
+  padding: 0.95rem 2rem;
+  background-color: #5B2ED0;
+  color: #FFFFFF;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+}
+
+/* Small screens: smaller side padding */
+@media (max-width: 600px) {
+  main {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  main > form fieldset,
+  main > form > section,
+  main > form .payment-block {
+    padding: 1.25rem;
+  }
+}

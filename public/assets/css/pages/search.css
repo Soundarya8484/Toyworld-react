@@ -1,0 +1,80 @@
+/* Search results page */
+
+body {
+  background-color: #FFFBF3;
+}
+
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 5vw 4rem;
+  box-sizing: border-box;
+}
+
+main > section > h1 {
+  margin: 0 0 0.5rem;
+  color: #2D1B4E;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+}
+
+#search-summary {
+  margin: 0 0 2rem;
+  color: #6F6A7D;
+  font-size: 1.05rem;
+}
+
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-results article {
+  background-color: #FFFFFF;
+  border: 1px solid #E6DDF0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(45, 27, 78, 0.06);
+}
+
+.search-results article a {
+  display: block;
+  color: #1E1433;
+  text-decoration: none;
+}
+
+.search-results img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background-color: #F3EEFB;
+}
+
+.search-results h2 {
+  margin: 0.9rem 1rem 0.2rem;
+  color: #2D1B4E;
+  font-size: 1.1rem;
+}
+
+.search-results p {
+  margin: 0 1rem 1rem;
+  color: #5B2ED0;
+  font-weight: 700;
+}
+
+.search-empty {
+  padding: 1.5rem;
+  background-color: #F3EEFB;
+  border-radius: 1rem;
+  color: #2D1B4E;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 2rem 1.25rem 3rem;
+  }
+}
